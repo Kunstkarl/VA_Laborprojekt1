@@ -7,46 +7,50 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="card">
+  <main class="sheet">
 
     <!-- ============ Willkommens-/Instruktionsscreen ============ -->
     <section id="screen-welcome" class="screen active">
-      <h1>Hörversuch</h1>
-      <h2>Dauerwahrnehmung kurzer Töne</h2>
+      <header class="masthead">
+        <p class="kicker">Virtual Acoustics · Laborprojekt 1</p>
+        <h1>Hörversuch</h1>
+        <p class="subtitle">Dauerwahrnehmung kurzer Töne</p>
+      </header>
 
       <p class="intro">In diesem Versuch hörst du zwei Töne: einen
         <strong>Referenzton</strong> und einen <strong>Vergleichston</strong>.
         Deine Aufgabe: Passe den Vergleichston mit einem Regler so an, dass er
         <strong>doppelt so lang</strong> klingt wie der Referenzton.</p>
 
-      <div class="instructions">
+      <div class="section">
         <h3>Ablauf</h3>
-        <ol>
-          <li>Der Versuch besteht aus <strong>10 kurzen Durchgängen</strong> (ca. 5–10 Minuten insgesamt).</li>
+        <ol class="steps">
+          <li>Der Versuch umfasst <strong>10 kurze Durchgänge</strong>, insgesamt etwa 5–10 Minuten.</li>
           <li>In jedem Durchgang hörst du abwechselnd den Referenzton und den Vergleichston.</li>
           <li>Verschiebe den Regler, bis der Vergleichston doppelt so lang klingt wie der Referenzton.</li>
           <li>Bestätige deine Einstellung mit <em>„Weiter"</em> – danach kommt der nächste Durchgang.</li>
         </ol>
       </div>
 
-      <div class="check">
+      <div class="section">
         <h3>Vorab prüfen</h3>
-        <ul>
-          <li>🔊 Benutze bitte <strong>Kopfhörer</strong> und stelle eine angenehme, leise Lautstärke ein.</li>
-          <li>🔇 Suche einen <strong>ruhigen Raum</strong> ohne Störgeräusche.</li>
-          <li>🎧 Höre den Testton und kontrolliere die Lautstärke:
-            <button type="button" id="btn-testtone" class="btn btn-small">Testton abspielen</button>
+        <ul class="checklist">
+          <li><strong>Kopfhörer</strong> benutzen und eine angenehme, leise Lautstärke einstellen.</li>
+          <li>Einen <strong>ruhigen Raum</strong> ohne Störgeräusche aufsuchen.</li>
+          <li>Lautstärke mit dem <strong>Testton</strong> kontrollieren:
+            <button type="button" id="btn-testtone" class="btn btn-inline">Testton abspielen</button>
           </li>
         </ul>
         <label class="confirm">
           <input type="checkbox" id="chk-headphones" required>
-          Ich trage Kopfhörer und bin bereit zu starten.
+          <span>Ich trage Kopfhörer und bin bereit zu starten.</span>
         </label>
       </div>
 
-      <div class="code-entry">
-        <label for="input-code">Zugangscode</label>
-        <input type="text" id="input-code" autocomplete="off" placeholder="Code eingeben" autocapitalize="characters">
+      <div class="section">
+        <h3>Zugang</h3>
+        <label class="field-label" for="input-code">Zugangscode</label>
+        <input type="text" id="input-code" autocomplete="off" placeholder="Code" autocapitalize="characters">
         <p id="code-status" class="status" role="status"></p>
       </div>
 
@@ -57,25 +61,30 @@
 
     <!-- ============ Experimentsscreen ============ -->
     <section id="screen-experiment" class="screen">
-      <p class="progress">Durchgang <span id="run-current">1</span> von <span id="run-total">10</span></p>
+      <header class="masthead">
+        <p class="kicker">Virtual Acoustics · Laborprojekt 1</p>
+        <h1>Hörversuch</h1>
+      </header>
+
+      <p class="progress mono">Durchgang <span id="run-current">1</span> / <span id="run-total">10</span></p>
       <div class="progressbar"><div id="progress-fill"></div></div>
 
-      <h2>Stelle den Vergleichston ein</h2>
-      <p class="task">Höre die beiden Töne: der <strong>erste Ton</strong> ist der
-        Referenzton, der <strong>zweite Ton</strong> ist der Vergleichston.
+      <p class="task">Es erklingen abwechselnd zwei Töne: der <strong>erste</strong>
+        ist der Referenzton, der <strong>zweite</strong> der Vergleichston.
         Verschiebe den Regler so, dass der Vergleichston <strong>doppelt so lang</strong>
         klingt wie der Referenzton.</p>
 
-      <button type="button" id="btn-play" class="btn btn-play">▶ Töne abspielen</button>
+      <button type="button" id="btn-play" class="btn btn-play">Töne abspielen</button>
 
       <div class="slider-block">
-        <div class="slider-labels">
-          <span>Vergleichston klingt zu kurz</span>
+        <div class="slider-labels mono">
+          <span>zu kurz</span>
           <span>zu lang</span>
         </div>
+        <div class="ticks" aria-hidden="true"></div>
         <input type="range" id="slider" min="0" max="1" step="0.001" value="0.5"
                aria-label="Dauer des Vergleichstons">
-        <p class="slider-hint">Der Regler verändert nur den <strong>zweiten</strong> Ton (Vergleichston).</p>
+        <p class="slider-hint">Der Regler verändert nur den zweiten Ton (Vergleichston).</p>
       </div>
 
       <button type="button" id="btn-next" class="btn btn-primary">Weiter</button>
@@ -84,22 +93,30 @@
 
     <!-- ============ Abschluss ============ -->
     <section id="screen-done" class="screen">
-      <h1>Geschafft!</h1>
-      <p class="intro">Vielen Dank für deine Teilnahme! Deine Antworten wurden gespeichert.</p>
+      <header class="masthead">
+        <p class="kicker">Virtual Acoustics · Laborprojekt 1</p>
+        <h1>Versuch abgeschlossen</h1>
+      </header>
+
+      <p class="intro">Vielen Dank für deine Teilnahme. Deine Antworten wurden gespeichert.</p>
       <p id="send-status" class="status" role="status"></p>
+
       <div id="fallback-box" class="fallback hidden">
         <p>Beim automatischen Senden ist ein Problem aufgetreten. Bitte lade deine
           Ergebnisse herunter und schicke uns die Datei per E-Mail:</p>
-        <button type="button" id="btn-download" class="btn">Ergebnisse herunterladen</button>
-        <button type="button" id="btn-retry" class="btn">Erneut versuchen zu senden</button>
+        <div class="fallback-actions">
+          <button type="button" id="btn-download" class="btn">Ergebnisse herunterladen</button>
+          <button type="button" id="btn-retry" class="btn">Erneut senden</button>
+        </div>
       </div>
+
       <p class="hint">Du kannst dieses Fenster jetzt schließen.</p>
     </section>
 
   </main>
 
   <footer>
-    <p>Laborprojekt Virtual Acoustics · Technische Universität · Kontakt über das Versuchsteam</p>
+    <p>Laborprojekt 1 · Virtual Acoustics</p>
   </footer>
 
   <script src="experiment.js"></script>

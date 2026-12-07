@@ -95,7 +95,7 @@ function startPlaybackLoop() {
   const tref = runs[runIndex];
   playing = true;
   const btn = $('btn-play');
-  btn.textContent = '⏸ Töne stoppen';
+  btn.textContent = 'Wiedergabe stoppen';
   btn.classList.add('playing');
 
   const step = (isReference) => {
@@ -112,7 +112,7 @@ function stopPlaybackLoop() {
   playing = false;
   clearTimeout(playTimer);
   const btn = $('btn-play');
-  btn.textContent = '▶ Töne abspielen';
+  btn.textContent = 'Töne abspielen';
   btn.classList.remove('playing');
 }
 
@@ -183,7 +183,7 @@ function nextRun() {
   // Tonwiedergabe braucht eine Nutzergeste – deshalb nicht automatisch
   // starten, sondern den Play-Button anbieten.
   const btn = $('btn-play');
-  btn.textContent = '▶ Töne abspielen';
+  btn.textContent = 'Töne abspielen';
   btn.classList.remove('playing');
 }
 
@@ -260,7 +260,7 @@ async function sendResults() {
     const data = await resp.json();
     if (!data.ok) throw new Error(data.error || 'Server hat die Daten abgelehnt.');
     status.classList.add('ok');
-    status.textContent = '✓ Alle ' + results.length + ' Messungen wurden erfolgreich gespeichert.';
+    status.textContent = 'Alle ' + results.length + ' Messungen wurden erfolgreich gespeichert.';
     fallback.classList.add('hidden');
     return true;
   } catch (err) {
