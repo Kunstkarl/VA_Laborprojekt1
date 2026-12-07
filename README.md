@@ -14,7 +14,7 @@ Die interaktive Website spielt abwechselnd einen Referenzton (t_ref ∈ {100 ms 
 | `index.html` | Website (Struktur) |
 | `style.css` | Optik |
 | `experiment.js` | Experiment-Logik (Web Audio API, Slider, Randomisierung, Datenversand) |
-| `apps-script/CODE.gs` | Google Apps Script: nimmt Ergebnisse an, prüft den Zugangscode serverseitig, schreibt ins Google Sheet |
+| `apps-script/CODE.gs` | Google Apps Script: nimmt Ergebnisse an, prüft den Zugangscode serverseitig, schreibt ins Google Sheet. **Steht bewusst in der `.gitignore` und wird nicht ins (öffentliche) GitHub-Repo committet**, weil die Datei den Zugangscode enthält. |
 | `ANLEITUNG.md` | **Schritt-für-Schritt-Einrichtung** (Google Sheets → Deployment → GitHub Pages → Teilnehmerversand) |
 
 ## Schnellstart

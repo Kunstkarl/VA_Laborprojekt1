@@ -188,8 +188,9 @@ function nextRun() {
 }
 
 function confirmRun() {
-  // Schutz gegen Doppelklicks: ein legitimer Durchgang dauert mindestens
-  // ~1 s (Töne + Pausen), schnellere Klicks sind Klickfehler.
+  // Schutz gegen Doppelklicks: Ein legitimer Durchgang dauert (Töne +
+  // Pausen) mindestens ~1 s; der 300-ms-Debounce lässt bewusst Luft
+  // und blockiert nur versehentliche Doppel-/Dauerklicks.
   if (runIndex < 0 || runIndex >= runs.length) return;
   const now = performance.now();
   if (now - lastConfirmAt < 300) return;
@@ -272,9 +273,14 @@ async function sendResults() {
 
 function downloadResults() {
   const payload = {
+    // Dieselben Felder wie beim automatischen Versand, damit die Datei
+    // sich später identisch importieren lässt
+    code: participant.code,
     participant_id: participant.id,
     started_at: participant.startedAt,
     finished_at: new Date().toISOString(),
+    total_s: Math.round((Date.now() - Date.parse(participant.startedAt)) / 1000),
+    user_agent: navigator.userAgent,
     runs: results,
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });

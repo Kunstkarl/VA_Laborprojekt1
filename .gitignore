@@ -1,0 +1,10 @@
+# Enthält den Zugangscode – gehört NICHT ins öffentliche Repo.
+# Die Datei bleibt lokal vorhanden, wird von Git aber ignoriert.
+apps-script/
+
+# Konzept-PDF mit personenbezogenen Daten (Namen, Matrikelnummern)
+*.pdf
+
+# Betriebssystem-/Editor-Müll
+.DS_Store
+node_modules/
