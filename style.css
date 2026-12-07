@@ -317,6 +317,10 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
   margin-top: 0.8rem;
 }
 
+/* Screens: nur der aktive ist sichtbar */
+.screen { display: none; }
+.screen.active { display: block; }
+
 .hidden { display: none; }
 
 .hint {
