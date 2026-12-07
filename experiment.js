@@ -43,8 +43,9 @@ let playing = false;
 let playTimer = null;
 let runStartTime = 0;
 let adjustmentsThisRun = 0;
+let lastConfirmAt = -Infinity;
 let currentFactor = 1.0;
-let lastConfirmed = false;
+let finished = false;
 
 const $ = (id) => document.getElementById(id);
 
@@ -147,7 +148,8 @@ function sliderToFactor(value01) {
 function beginExperiment() {
   participant = {
     id: makeParticipantId(),
-    code: $('input-code').value.trim(),
+    // Codes werden einheitlich in Großbuchstaben übertragen
+    code: $('input-code').value.trim().toUpperCase(),
     startedAt: new Date().toISOString(),
   };
   runs = shuffle(T_REF_VALUES_MS);
@@ -173,7 +175,6 @@ function nextRun() {
   const slider = $('slider');
   slider.value = startValue;
   adjustmentsThisRun = 0;
-  lastConfirmed = false;
   runStartTime = performance.now();
 
   $('run-current').textContent = runIndex + 1;
@@ -187,6 +188,12 @@ function nextRun() {
 }
 
 function confirmRun() {
+  // Schutz gegen Doppelklicks: ein legitimer Durchgang dauert mindestens
+  // ~1 s (Töne + Pausen), schnellere Klicks sind Klickfehler.
+  if (runIndex < 0 || runIndex >= runs.length) return;
+  const now = performance.now();
+  if (now - lastConfirmAt < 300) return;
+  lastConfirmAt = now;
   const tref = runs[runIndex];
   const factor = Math.round(currentFactor * 1000) / 1000;
   results.push({
@@ -197,11 +204,13 @@ function confirmRun() {
     adjustments: adjustmentsThisRun,
     time_ms: Math.round(performance.now() - runStartTime),
   });
-  lastConfirmed = true;
   nextRun();
 }
 
 async function finishExperiment() {
+  // Schutz gegen Doppelklicks: nur einmal ausführen
+  if (finished) return;
+  finished = true;
   stopPlaybackLoop();
   $('progress-fill').style.width = '100%';
   showScreen('screen-done');

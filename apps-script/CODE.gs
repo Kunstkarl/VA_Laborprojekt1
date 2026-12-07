@@ -39,7 +39,8 @@ function doGet(e) {
   const code = String(e.parameter.code || '');
 
   if (action === 'check') {
-    return json_({ ok: code === ACCESS_CODE });
+    // Groß-/Kleinschreibung ignorieren (client sendet bereits normalisiert)
+    return json_({ ok: code.toUpperCase() === ACCESS_CODE.toUpperCase() });
   }
   return json_({ ok: true, message: 'Endpunkt aktiv. Bitte per Website verwenden.' });
 }
@@ -52,7 +53,7 @@ function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
     const code = String(body.code || '');
-    if (code !== ACCESS_CODE) {
+    if (code.toUpperCase() !== ACCESS_CODE.toUpperCase()) {
       return json_({ ok: false, error: 'Ungültiger Zugangscode.' });
     }
     if (!Array.isArray(body.runs) || body.runs.length === 0) {
