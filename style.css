@@ -1,0 +1,173 @@
+/* ============================================================
+   Hörversuch: Dauerwahrnehmung kurzer Töne
+   Laborprojekt Virtual Acoustics
+   ============================================================ */
+
+:root {
+  --accent: #2f6fed;
+  --accent-dark: #1d4fb3;
+  --bg: #f2f4f8;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #5b6474;
+  --border: #d8dde8;
+  --ok: #1a8a4c;
+  --err: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+main.card {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(28, 35, 51, 0.08);
+}
+
+@media (max-width: 480px) {
+  main.card { margin: 0; border-radius: 0; min-height: 100vh; }
+}
+
+h1 { font-size: 1.7rem; margin: 0 0 0.2rem; }
+h2 { font-size: 1.25rem; margin: 0.2rem 0 1rem; color: var(--accent-dark); }
+h3 { font-size: 1.05rem; margin: 0.8rem 0 0.4rem; }
+
+.intro { color: var(--text); }
+
+/* Screens */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  touch-action: manipulation;
+}
+.btn:hover { background: #f0f3f9; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-size: 1.1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-small { padding: 0.3rem 0.8rem; font-size: 0.9rem; }
+.btn-play {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-size: 1.05rem;
+  padding: 0.9rem 1.6rem;
+  display: block;
+  margin: 0 auto 1.2rem;
+}
+.btn-play:hover { background: var(--accent-dark); }
+.btn-play.playing { background: var(--err); border-color: var(--err); }
+
+/* Instructions & check */
+.instructions, .check {
+  background: #f7f9fd;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.4rem 1.1rem 0.9rem;
+  margin: 1.2rem 0;
+}
+.check ul { list-style: none; padding-left: 0; margin: 0.4rem 0 0.8rem; }
+.check li { margin: 0.4rem 0; }
+.confirm { display: flex; gap: 0.6rem; align-items: center; font-size: 0.95rem; }
+.confirm input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+
+/* Code entry */
+.code-entry { margin: 1.2rem 0 0.5rem; }
+.code-entry label { font-weight: 600; display: block; margin-bottom: 0.3rem; }
+.code-entry input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.code-entry input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+
+.status { font-size: 0.95rem; min-height: 1.2em; margin: 0.5rem 0 0; }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+
+/* Progress */
+.progress { text-align: center; color: var(--muted); margin: 0 0 0.4rem; font-weight: 600; }
+.progressbar {
+  height: 8px;
+  background: #e4e9f2;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.task { font-size: 1rem; }
+
+/* Slider */
+.slider-block { margin: 1.4rem 0; }
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+input[type="range"] {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.slider-hint { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 0.2rem; }
+
+/* Fallback box */
+.fallback {
+  background: #fdf3f1;
+  border: 1px solid #ecc8c0;
+  border-radius: 10px;
+  padding: 0.8rem 1.1rem;
+  margin-top: 1rem;
+}
+.hidden { display: none; }
+
+.hint { font-size: 0.88rem; color: var(--muted); }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 1rem 0 2rem;
+}
