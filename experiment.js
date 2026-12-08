@@ -22,7 +22,7 @@
 // TODO: Nach dem Deployment des Google-Apps-Scripts (siehe ANLEITUNG.md)
 // hier die Web-App-URL eintragen, z.B.
 // 'https://script.google.com/macros/s/AKfycb.../exec'
-const SCRIPT_URL = '';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6EOVTe2dbNktX6nRESp21JqQkzHf6vG0n6vJj_DcuME9BlKY1Jd8MLSqDer1yvEKb/exec';
 
 const FREQUENCY_HZ    = 440;                       // Sinuston-Frequenz
 const T_REF_VALUES_MS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
