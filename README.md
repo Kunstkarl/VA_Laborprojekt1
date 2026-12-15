@@ -5,7 +5,7 @@ Laborprojekt 1 – Virtual Acoustics
 
 **Forschungsfrage:** Wie verändert sich das Verhältnis zwischen physikalischer und wahrgenommener Dauer bei subjektiver Verdopplung in Abhängigkeit von der Dauer des Referenztons?
 
-Die interaktive Website spielt abwechselnd einen Referenzton (t_ref ∈ {100 ms … 1000 ms}) und einen Vergleichston (t_v) ab. Die Versuchsperson stellt t_v per Slider (1·t_ref bis 5·t_ref) so ein, dass der Vergleichston doppelt so lang klingt. Die Reihenfolge der zehn Durchgänge ist pro Person randomisiert.
+Die interaktive Website spielt abwechselnd einen Referenzton (t_ref ∈ {100 ms … 1000 ms}) und einen Vergleichston (t_v) ab. Die Versuchsperson stellt t_v per Slider (links: fester Kurzton, 100 ms; rechts: 5·t_ref) so ein, dass der Vergleichston doppelt so lang klingt. Die Reihenfolge der zehn Durchgänge ist pro Person randomisiert.
 
 ## Dateien
 

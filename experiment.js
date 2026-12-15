@@ -11,7 +11,8 @@
    DESIGN (lt. Laborkonzept, PDF)
    - 440-Hz-Sinus, Referenzdauern t_ref ∈ {100,...,1000} ms
    - Reihenfolge der 10 Durchgänge pro Versuchsperson randomisiert
-   - Slider bestimmt t_v; links = t_ref, rechts = 5·t_ref
+   - Slider bestimmt t_v; links = fester Kurzton (kürzester
+     Referenzton, 100 ms), rechts = 5·t_ref
    - Versuchsperson stellt t_v auf "klingt doppelt so lang" ein
    ============================================================ */
 
@@ -26,7 +27,7 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6EOVTe2dbNktX6nRES
 
 const FREQUENCY_HZ    = 440;                       // Sinuston-Frequenz
 const T_REF_VALUES_MS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-const MIN_FACTOR      = 1.0;                       // Slider links:  t_v = 1·t_ref
+const MIN_TONE_MS     = Math.min(...T_REF_VALUES_MS); // Slider links: fester Kurzton (100 ms)
 const MAX_FACTOR      = 5.0;                       // Slider rechts: t_v = 5·t_ref
 const GAP_MS          = 500;                       // Pause zwischen den Tönen
 const RAMP_MS         = 10;                        // Ein-/Ausblendung gegen Klicks
@@ -41,10 +42,11 @@ let runIndex = -1;
 let results = [];         // pro Durchgang: { run, tref_ms, factor, tv_ms, adjustments, time_ms }
 let playing = false;
 let playTimer = null;
+let toneClearTimer = null;
 let runStartTime = 0;
 let adjustmentsThisRun = 0;
 let lastConfirmAt = -Infinity;
-let currentFactor = 1.0;
+let currentTvMs = 100;   // Dauer des Vergleichstons (Slider-Mapping)
 let finished = false;
 
 const $ = (id) => document.getElementById(id);
@@ -100,9 +102,14 @@ function startPlaybackLoop() {
 
   const step = (isReference) => {
     if (!playing) return;
-    const factor = currentFactor;
-    const duration = isReference ? tref : Math.round(tref * factor);
+    const duration = isReference ? tref : currentTvMs;
     playTone(duration);
+    setToneIndicator(isReference ? 'reference' : 'comparison');
+    // Ton endet (inkl. 30 ms Vorlauf in playTone) → Anzeige zurücksetzen
+    clearTimeout(toneClearTimer);
+    toneClearTimer = setTimeout(() => {
+      if (playing) setToneIndicator(null);
+    }, duration + 30);
     playTimer = setTimeout(() => step(!isReference), duration + GAP_MS);
   };
   step(true); // Referenzton zuerst
@@ -111,6 +118,8 @@ function startPlaybackLoop() {
 function stopPlaybackLoop() {
   playing = false;
   clearTimeout(playTimer);
+  clearTimeout(toneClearTimer);
+  setToneIndicator(null);
   const btn = $('btn-play');
   btn.textContent = 'Töne abspielen';
   btn.classList.remove('playing');
@@ -139,8 +148,24 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
-function sliderToFactor(value01) {
-  return MIN_FACTOR + (MAX_FACTOR - MIN_FACTOR) * value01;
+/**
+ * Hebt visuell hervor, welcher Ton gerade erklingt.
+ * which: 'reference' | 'comparison' | null (kein Ton aktiv).
+ */
+function setToneIndicator(which) {
+  $('ind-reference').classList.toggle('active', which === 'reference');
+  $('ind-comparison').classList.toggle('active', which === 'comparison');
+}
+
+/**
+ * Sliderposition (0..1) → Dauer des Vergleichstons in ms.
+ * Links: fester Kurzton (kürzester Referenzton) – unabhängig vom
+ * aktuellen Durchgang; rechts: 5·t_ref. Linear in der Dauer, damit
+ * sich der Regler in jeder Position gleich anfühlt.
+ */
+function sliderToDurationMs(value01, trefMs) {
+  const maxMs = MAX_FACTOR * trefMs;
+  return Math.round(MIN_TONE_MS + (maxMs - MIN_TONE_MS) * value01);
 }
 
 /* ===================== ABLAUFSTEUERUNG ===================== */
@@ -171,9 +196,9 @@ function nextRun() {
   // Slider mit zufälliger Startposition (keine systematische Verzerrung
   // und keine Extremposition, die "übernommen" werden könnte)
   const startValue = 0.2 + Math.random() * 0.6;
-  currentFactor = sliderToFactor(startValue);
   const slider = $('slider');
   slider.value = startValue;
+  currentTvMs = sliderToDurationMs(startValue, runs[runIndex]);
   adjustmentsThisRun = 0;
   runStartTime = performance.now();
 
@@ -196,12 +221,16 @@ function confirmRun() {
   if (now - lastConfirmAt < 300) return;
   lastConfirmAt = now;
   const tref = runs[runIndex];
-  const factor = Math.round(currentFactor * 1000) / 1000;
+  const tvMs = Math.round(currentTvMs);
+  // Faktor auf 3 Nachkommastellen gerundet. Die Server-Validierung
+  // prüft t_v === Math.round(t_ref · Faktor); bei t_ref ≤ 1000 ms
+  // bleibt diese Konsistenz durch das Runden exakt erhalten.
+  const factor = Math.round((tvMs / tref) * 1000) / 1000;
   results.push({
     run: runIndex + 1,
     tref_ms: tref,
     factor: factor,
-    tv_ms: Math.round(tref * factor),
+    tv_ms: tvMs,
     adjustments: adjustmentsThisRun,
     time_ms: Math.round(performance.now() - runStartTime),
   });
@@ -347,7 +376,8 @@ function init() {
   });
 
   $('slider').addEventListener('input', () => {
-    currentFactor = sliderToFactor(parseFloat($('slider').value));
+    if (runIndex < 0 || runIndex >= runs.length) return;
+    currentTvMs = sliderToDurationMs(parseFloat($('slider').value), runs[runIndex]);
   });
   // 'change' feuert erst beim Loslassen/Tastatur-Eingabe:
   // gute Näherung für die Anzahl gezielter Anpassungen

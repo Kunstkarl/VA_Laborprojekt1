@@ -76,6 +76,31 @@
 
       <button type="button" id="btn-play" class="btn btn-play">Töne abspielen</button>
 
+      <div class="tone-indicator" aria-label="Derzeit erklingender Ton">
+        <div class="tone-cell" id="ind-reference">
+          <svg class="tone-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path class="spk" d="M3.5 9.4v5.2h3.6l4.9 3.9V5.5L7.1 9.4H3.5z"/>
+            <path class="wave" d="M15.8 9.1a4.4 4.4 0 0 1 0 5.8"/>
+            <path class="wave wave-2" d="M18.3 6.9a8 8 0 0 1 0 10.2"/>
+          </svg>
+          <span class="tone-text">
+            <span class="tone-name">Referenzton</span>
+            <span class="tone-sub">1. Ton</span>
+          </span>
+        </div>
+        <div class="tone-cell" id="ind-comparison">
+          <svg class="tone-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path class="spk" d="M3.5 9.4v5.2h3.6l4.9 3.9V5.5L7.1 9.4H3.5z"/>
+            <path class="wave" d="M15.8 9.1a4.4 4.4 0 0 1 0 5.8"/>
+            <path class="wave wave-2" d="M18.3 6.9a8 8 0 0 1 0 10.2"/>
+          </svg>
+          <span class="tone-text">
+            <span class="tone-name">Vergleichston</span>
+            <span class="tone-sub">2. Ton · Regler</span>
+          </span>
+        </div>
+      </div>
+
       <div class="slider-block">
         <div class="slider-labels mono">
           <span>zu kurz</span>
