@@ -1,0 +1,16 @@
+# Enthält den Zugangscode – gehört NICHT ins öffentliche Repo.
+# Die Datei bleibt lokal vorhanden, wird von Git aber ignoriert.
+apps-script/
+
+# Einrichtung mit Zugangscode und Links – nur lokal halten, nicht veröffentlichen
+ANLEITUNG.md
+
+# Enthält Namen der Projektmitglieder – nicht veröffentlichen
+README.md
+
+# Konzept-PDF mit personenbezogenen Daten (Namen, Matrikelnummern)
+*.pdf
+
+# Betriebssystem-/Editor-Müll
+.DS_Store
+node_modules/
